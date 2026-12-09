@@ -1,4 +1,4 @@
-/* Completar Diplomas — app 100% local (sin servidor, sin npm).
+/* Completar documentos PDF — app 100% local (sin servidor, sin npm).
  * Librerías globales cargadas desde /lib:
  *   pdfjsLib (visor), PDFLib (generación), XLSX (lectura de datos), JSZip (zip)
  */
@@ -282,7 +282,7 @@
       const item = document.createElement('div');
       item.className = 'col-item' + (placed ? ' placed' : '');
       const sample = cellText(state.rows[0], col);
-      item.innerHTML = `<span class="name"></span><span class="sample"></span><button title="Agregar etiqueta de esta columna al diploma">${placed ? '+ otra' : '+'}</button>`;
+      item.innerHTML = `<span class="name"></span><span class="sample"></span><button title="Agregar etiqueta de esta columna al documento">${placed ? '+ otra' : '+'}</button>`;
       item.querySelector('.name').textContent = col;
       item.querySelector('.sample').textContent = sample ? `ej: ${sample}` : '';
       item.querySelector('button').addEventListener('click', () => addLabel(col));
@@ -614,7 +614,7 @@
     const total = state.rows.length;
     try {
       const src = await PDFDocument.load(state.pdfBytes, { ignoreEncryption: true });
-      const base = sanitizeFileName(state.pdfName.replace(/\.pdf$/i, '')) || 'Diplomas';
+      const base = sanitizeFileName(state.pdfName.replace(/\.pdf$/i, '')) || 'Documentos';
 
       if (combined) {
         const out = await createOutput(src);
@@ -639,7 +639,7 @@
         download(blob, `${base} - individuales.zip`);
       }
 
-      setProgress(1, 1, `Listo: ${total} diploma${total !== 1 ? 's' : ''}.`);
+      setProgress(1, 1, `Listo: ${total} documento${total !== 1 ? 's' : ''}.`);
       if (warnings.size) {
         el.warnings.innerHTML = '<b>Avisos:</b><br>' + [...warnings].map(escapeHtml).join('<br>');
         el.warnings.classList.remove('hidden');
@@ -647,7 +647,7 @@
     } catch (err) {
       console.error(err);
       setProgress(0, 1, 'Error: ' + err.message);
-      alert('Error al generar: ' + err.message);
+      alert('Error al crear los documentos: ' + err.message);
     } finally {
       busy = false; refreshUI();
     }
@@ -665,5 +665,5 @@
   })();
 
   // Exponer para pruebas / depuración desde la consola
-  window.__diplomas = { state, generate, addLabel };
+  window.__app = { state, generate, addLabel };
 })();

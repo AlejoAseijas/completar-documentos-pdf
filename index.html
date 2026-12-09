@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Completar Diplomas</title>
+  <title>Completar documentos PDF</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <h1>Completar Diplomas</h1>
+    <h1>Completar documentos PDF</h1>
     <span class="hint">Todo se procesa en tu computadora. Ningún archivo se sube a internet.</span>
   </header>
 
@@ -40,7 +40,7 @@
 
       <section class="card" id="propsCard">
         <h2><span class="step">3</span> Etiqueta seleccionada</h2>
-        <div id="propsEmpty" class="muted">Hacé click en una etiqueta del diploma para editarla. Arrastrala para moverla (las flechas del teclado la mueven 1 pt, con Shift 10 pt).</div>
+        <div id="propsEmpty" class="muted">Hacé click en una etiqueta del documento para editarla. Arrastrala para moverla (las flechas del teclado la mueven 1 pt, con Shift 10 pt).</div>
         <div id="props" class="hidden">
           <div class="row">
             <label for="pColumn">Columna</label>
@@ -79,17 +79,17 @@
       </section>
 
       <section class="card">
-        <h2><span class="step">4</span> Generar</h2>
+        <h2><span class="step">4</span> Crear documentos</h2>
         <div class="row">
           <label for="fileNameCol">Nombre de archivo</label>
           <select id="fileNameCol"></select>
         </div>
         <div class="row">
           <label for="filePrefix">Prefijo</label>
-          <input type="text" id="filePrefix" value="Diploma - " />
+          <input type="text" id="filePrefix" value="" placeholder="ej: Certificado - " />
         </div>
         <div class="gen-buttons">
-          <button id="genBoth" class="primary" disabled>Generar ambos</button>
+          <button id="genBoth" class="primary" disabled>Crear ambos</button>
           <button id="genCombined" disabled>Solo PDF único</button>
           <button id="genZip" disabled>Solo ZIP individual</button>
         </div>
@@ -117,7 +117,7 @@
         </div>
         <div class="group">
           <button id="zoomOut" title="Alejar">−</button>
-          <span id="zoomLabel">Ajustar</span>
+          <span id="zoomLabel">–</span>
           <button id="zoomIn" title="Acercar">+</button>
           <button id="zoomFit" title="Ajustar al ancho">Ajustar</button>
         </div>
@@ -125,7 +125,8 @@
       <div class="canvas-scroll" id="canvasScroll">
         <div id="emptyState" class="empty">
           <p>Cargá un PDF modelo para empezar.</p>
-          <p class="muted">Después cargá el Excel o TXT y tocá <b>+</b> en cada columna para poner su etiqueta en el diploma.</p>
+          <p class="muted">Sirve para cualquier documento con datos que cambian: certificados, diplomas, constancias, invitaciones, credenciales…</p>
+          <p class="muted">Después cargá el Excel o TXT y tocá <b>+</b> en cada columna para ubicar su etiqueta sobre el documento.</p>
         </div>
         <div class="canvas-stack hidden" id="canvasStack">
           <canvas id="pdfCanvas"></canvas>
