@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Completar Diplomas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Completar Diplomas</h1>
+    <span class="hint">Todo se procesa en tu computadora. Ningún archivo se sube a internet.</span>
+  </header>
+
+  <main class="layout">
+    <!-- Panel izquierdo -->
+    <aside class="sidebar">
+      <section class="card">
+        <h2><span class="step">1</span> Modelo (PDF)</h2>
+        <label class="file-btn">
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
+          Elegir PDF…
+        </label>
+        <div id="pdfInfo" class="muted">Ningún PDF cargado.</div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">2</span> Datos (XLSX / CSV / TXT)</h2>
+        <label class="file-btn">
+          <input type="file" id="dataInput" accept=".xlsx,.xls,.csv,.txt" />
+          Elegir archivo…
+        </label>
+        <div id="sheetsBox" class="sheets hidden">
+          <div class="sheets-title">Hojas a usar <span class="muted">(podés tildar varias)</span></div>
+          <div id="sheetsList"></div>
+        </div>
+        <div id="dataInfo" class="muted">Ningún archivo de datos cargado.</div>
+        <div id="columnsList" class="columns"></div>
+      </section>
+
+      <section class="card" id="propsCard">
+        <h2><span class="step">3</span> Etiqueta seleccionada</h2>
+        <div id="propsEmpty" class="muted">Hacé click en una etiqueta del diploma para editarla. Arrastrala para moverla (las flechas del teclado la mueven 1 pt, con Shift 10 pt).</div>
+        <div id="props" class="hidden">
+          <div class="row">
+            <label for="pColumn">Columna</label>
+            <select id="pColumn"></select>
+          </div>
+          <div class="row">
+            <label for="pFont">Fuente</label>
+            <select id="pFont"></select>
+          </div>
+          <div class="row">
+            <label for="pSize">Tamaño (pt)</label>
+            <input type="number" id="pSize" min="4" max="300" step="1" />
+          </div>
+          <div class="row">
+            <label for="pColor">Color</label>
+            <input type="color" id="pColor" />
+          </div>
+          <div class="row">
+            <label>Alineación</label>
+            <div class="seg" id="pAlign">
+              <button data-align="left" title="Izquierda">⟸</button>
+              <button data-align="center" title="Centro">⟺</button>
+              <button data-align="right" title="Derecha">⟹</button>
+            </div>
+          </div>
+          <div class="row">
+            <label for="pMaxWidth" title="Si el texto es más ancho, se achica la letra automáticamente. 0 = sin límite.">Ancho máx. (pt)</label>
+            <input type="number" id="pMaxWidth" min="0" step="5" />
+          </div>
+          <div class="row">
+            <label>Posición (pt)</label>
+            <span id="pPos" class="muted mono"></span>
+          </div>
+          <button id="pDelete" class="danger">Eliminar etiqueta</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">4</span> Generar</h2>
+        <div class="row">
+          <label for="fileNameCol">Nombre de archivo</label>
+          <select id="fileNameCol"></select>
+        </div>
+        <div class="row">
+          <label for="filePrefix">Prefijo</label>
+          <input type="text" id="filePrefix" value="Diploma - " />
+        </div>
+        <div class="gen-buttons">
+          <button id="genBoth" class="primary" disabled>Generar ambos</button>
+          <button id="genCombined" disabled>Solo PDF único</button>
+          <button id="genZip" disabled>Solo ZIP individual</button>
+        </div>
+        <div id="progressWrap" class="hidden">
+          <progress id="progress" value="0" max="100"></progress>
+          <div id="progressText" class="muted"></div>
+        </div>
+        <div id="warnings" class="warnings hidden"></div>
+      </section>
+    </aside>
+
+    <!-- Visor -->
+    <section class="viewer">
+      <div class="viewer-toolbar">
+        <div class="group">
+          <button id="pagePrev" title="Página anterior">◀</button>
+          <span id="pageLabel">Página –</span>
+          <button id="pageNext" title="Página siguiente">▶</button>
+        </div>
+        <div class="group">
+          <span class="muted">Vista previa:</span>
+          <button id="recPrev" title="Registro anterior">◀</button>
+          <span id="recLabel">–</span>
+          <button id="recNext" title="Registro siguiente">▶</button>
+        </div>
+        <div class="group">
+          <button id="zoomOut" title="Alejar">−</button>
+          <span id="zoomLabel">Ajustar</span>
+          <button id="zoomIn" title="Acercar">+</button>
+          <button id="zoomFit" title="Ajustar al ancho">Ajustar</button>
+        </div>
+      </div>
+      <div class="canvas-scroll" id="canvasScroll">
+        <div id="emptyState" class="empty">
+          <p>Cargá un PDF modelo para empezar.</p>
+          <p class="muted">Después cargá el Excel o TXT y tocá <b>+</b> en cada columna para poner su etiqueta en el diploma.</p>
+        </div>
+        <div class="canvas-stack hidden" id="canvasStack">
+          <canvas id="pdfCanvas"></canvas>
+          <canvas id="overlayCanvas" tabindex="0"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Librerías locales (sin npm ni node_modules) -->
+  <script src="lib/pdf.min.js"></script>
+  <script src="lib/pdf.worker.min.js"></script>
+  <script src="lib/pdf-lib.min.js"></script>
+  <script src="lib/xlsx.full.min.js"></script>
+  <script src="lib/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
